@@ -1,5 +1,5 @@
 ﻿@using ArtGalleryMini.Data.Enums
-
+@model ArtGalleryMini.Web.ViewModels.ArtPieces.ArtPiecesCreateViewModel
 @{
     ViewData["Title"] = "Add Art";
 }
@@ -8,29 +8,45 @@
 
 <form method="post" asp-controller="ArtPiece" asp-action="Add">
 
-    <div class="form-group">
-        <label for="artname">Title of your art:</label><br />
-        <input type="text" id="artname" name="title" /><br />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-        <label for="artdesc">Description of your art:</label><br />
-        <input type="text" id="artdesc" name="description" /><br />
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="creationdate">Creation date:</label><br />
-        <input type="date" id="creationdate" name="creationDate" /><br />
-
-        <label for="authorname">Author:</label><br />
-        <input type="text" id="authorname" name="author" />
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
     </div>
 
-    <label for="arttype">Type of your art:</label><br />
-    <select name="type" id="arttype"
-            asp-items="Html.GetEnumSelectList<ArtType>()">
-    </select>
+    <div class="mb-3">
+        <label asp-for="CreationDate"></label>
+        <input asp-for="CreationDate" type="date" class="form-control" />
+        <span asp-validation-for="CreationDate" class="text-danger"></span>
+    </div>
 
-    <br />
-    <button type="submit" class="btn btn-primary my-3">
-        Запази
-    </button>
+    <div class="mb-3">
+        <label asp-for="AuthorName"></label>
+        <input asp-for="AuthorName" class="form-control" />
+        <span asp-validation-for="AuthorName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArtType"></label>
+        <select asp-for="ArtType"
+                asp-items="Html.GetEnumSelectList<ArtType>()"
+                class="form-select">
+            <option value="">Избери тип</option>
+        </select>
+        <span asp-validation-for="ArtType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Запази</button>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

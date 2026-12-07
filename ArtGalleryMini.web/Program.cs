@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using ArtGalleryMini.Services.Contracts;
 using ArtGalleryMini.Services;
+using ArtGalleryMini.Web.Mappings;
 
 namespace ArtGalleryMini.web
 {
@@ -14,7 +15,7 @@ namespace ArtGalleryMini.web
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddDbContext<GalleryDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            builder.Services.AddAutoMapper(cfg => { }, typeof(ArtPieceProfile).Assembly);
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 

@@ -26,37 +26,34 @@ namespace ArtGalleryMini.Services
             _dbContext = dbContext;
         }
 
-        public async Task Create(string title, string description, ArtType type, DateOnly creationDate,string author)
+        public async Task Create(ArtPieceCreateDto dto)
         {
-            var _author =  await _dbContext.Authors.FirstOrDefaultAsync(a => a.Name == author);
+            var author = await _dbContext.Authors
+        .FirstOrDefaultAsync(a => a.Name == dto.AuthorName);
 
-            
-
-            if( _author == null)
+            if (author is null)
             {
-                _author = new Author()
+                author = new Author
                 {
                     Id = Guid.NewGuid(),
-                    Name = author
+                    Name = dto.AuthorName
                 };
 
-                _dbContext.Add(_author);
+                _dbContext.Authors.Add(author);
             }
 
-            var _artPiece = new ArtPiece()
+            var artPiece = new ArtPiece
             {
                 Id = Guid.NewGuid(),
-                Title = title,
-                Description = description,
-                ArtType = type,
-                CreationDate = creationDate,
-                Author = _author,
-                AuthorId = _author.Id,
-
-                Purchase = null
+                Title = dto.Title,
+                Description = dto.Description,
+                ArtType = dto.ArtType,
+                CreationDate = dto.CreationDate,
+                Author = author,
+                AuthorId = author.Id
             };
 
-            _dbContext.Add(_artPiece);
+            _dbContext.Pieces.Add(artPiece);
             await _dbContext.SaveChangesAsync();
         }
 

@@ -14,6 +14,6 @@ namespace ArtGalleryMini.Services.Contracts
     {
         Task<List<ArtPieceListDto>> GetAll();
 
-        Task Create(string title, string description, ArtType type, DateOnly creationDate, string author);
+        Task Create(ArtPieceCreateDto dto);
     }
 }

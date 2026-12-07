@@ -7,6 +7,8 @@ using ArtGalleryMini.Web.ViewModels.ArtPieces;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Mvc;
 using ArtGalleryMini.Web;
+using AutoMapper;
+using ArtGalleryMini.Services.DTOs.ArtPieces;
 
 
 namespace ArtGalleryMini.Web.Controllers
@@ -14,10 +16,11 @@ namespace ArtGalleryMini.Web.Controllers
     public class ArtPieceController : Controller
     {
         private readonly IArtPieceService _artPieceService;
-
-        public ArtPieceController(IArtPieceService Service)
+        private readonly IMapper _mapper;
+        public ArtPieceController(IArtPieceService Service, IMapper mapper)
         {
             _artPieceService = Service;
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index()
@@ -46,12 +49,18 @@ namespace ArtGalleryMini.Web.Controllers
                 return View(model);
             }
 
-            await _artPieceService.Create(
-                model.Title,
-                model.Description,
-                model.ArtType!.Value,
-                model.CreationDate!.Value,
-                model.AuthorName);
+            if (await _artPieceService.ExistsAsync(
+       model.Title, model.AuthorName, model.CreationDate!.Value))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Вече има произведение със същото заглавие, автор и дата.");
+
+                return View(model);
+            }
+
+            var dto = _mapper.Map<ArtPieceCreateDto>(model);
+            await _artPieceService.Create(dto);
 
             return RedirectToAction(nameof(Index));
         }

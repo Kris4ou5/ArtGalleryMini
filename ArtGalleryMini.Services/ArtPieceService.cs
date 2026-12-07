@@ -66,6 +66,15 @@ namespace ArtGalleryMini.Services
 
         }
 
+        public Task<bool> ExistAsync(string title, string authorName, DateOnly creationDate)
+        {
+            return _dbContext.Pieces.AnyAsync(piece =>
+        piece.Title == title &&
+        piece.Author.Name == authorName &&
+        piece.CreationDate == creationDate);
+
+        }
+
         
     }
 }
